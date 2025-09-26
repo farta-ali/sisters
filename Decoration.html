@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video - Saaxiibadeyda Qaaliga ah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:  #ff6b6b;
+      --light-bg: rgba(255,255,255,0.92);
+      --glass-dark: rgba(0,0,0,0.45);
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Inter',system-ui,Segoe UI,Roboto,-apple-system,Arial; margin:0; background:#111; display:flex; align-items:center; justify-content:center; min-height:100vh}
+
+    .wrap{position:relative; width:min(980px,95vw); aspect-ratio:16/9; overflow:hidden; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+    video{width:100%; height:100%; object-fit:cover; display:block}
+
+    /* Top area with names (moved from lower-third) */
+    .top-bar{
+      position:absolute; left:14px; right:14px; top:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; pointer-events:auto;
+    }
+
+    .name-badges{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    /* brighter badges for readability */
+    .badge{background:var(--light-bg); padding:8px 14px; border-radius:999px; color:#111; font-weight:800; font-size:15px; box-shadow:0 8px 22px rgba(0,0,0,0.45); border:1px solid rgba(0,0,0,0.06)}
+    .badge:nth-child(1){animation-delay:150ms}
+    .badge:nth-child(2){animation-delay:300ms}
+    .badge:nth-child(3){animation-delay:450ms}
+    .badge:nth-child(4){animation-delay:600ms}
+    .badge:nth-child(5){animation-delay:750ms}
+    .badge:nth-child(6){animation-delay:900ms}
+
+    .title-card{
+      margin:0 auto; background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25)); backdrop-filter: blur(6px); color:white; padding:10px 16px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.5); text-align:center; max-width:70%; font-weight:700
+    }
+    .title-card h1{margin:0; font-size:18px}
+    .title-card p{margin:6px 0 0; font-size:13px; opacity:0.95}
+
+    /* Lower caption (less prominent) */
+    .lower-caption{position:absolute; left:14px; right:14px; bottom:14px; display:flex; justify-content:center; pointer-events:none}
+    .caption{background:rgba(0,0,0,0.55); color:#fff; padding:10px 14px; border-radius:10px; font-weight:700; font-size:14px; box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+
+    /* Controls row (optional custom buttons) */
+    .controls{display:flex; gap:8px; align-items:center}
+    .btn{background:rgba(255,255,255,0.92); border:1px solid rgba(0,0,0,0.08); color:#111; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700}
+
+    /* small responsive tweaks */
+    @media (max-width:520px){ .caption{font-size:12px; max-width:55%} .title-card h1{font-size:16px} .badge{font-size:13px; padding:6px 10px} }
+
+    /* Animations */
+    @keyframes rise{ from{ transform:translateY(-8px) scale(.98); opacity:0 } to{ transform:none; opacity:1 } }
+    .badge{animation:rise 700ms ease both}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Halkan ku shub video-gaaga. Haddii video-ga aanu cod lahayn, hoos ka arag sida aad u dari karto muusig -->
+    <video id="myVideo" src="sisters.mp4" controls playsinline></video>
+
+    <!-- Top bar: magacyada hadda kor ayay ka muuqdaan, midab cad si ay u akhris badan tahay -->
+    <div class="top-bar" aria-hidden="true">
+      <div class="name-badges" aria-label="Magacyada Saaxiibada">
+        <div class="badge">Deeqo</div>
+        <div class="badge">Caasho</div>
+        <div class="badge">Chaasho</div>
+        <div class="badge">Farxiyo</div>
+        <div class="badge">Fartuun</div>
+        <div class="badge">Qadiijo</div>
+      </div>
+
+      <div class="title-card">
+        <h1>Saaxiibadeyda Qaaliga ah</h1>
+        <p>Walaalday aan ku walaalownay Jaamacadda Jazeera</p>
+      </div>
+    </div>
+
+    <!-- Lower caption (kaliya qoraal hoose) -->
+    <div class="lower-caption">
+      <div class="caption">Walalday - Jaamacadda Jazeera</div>
+    </div>
+
+  </div>
+
+  
+  <div style="display:none;">
+    <audio id="bgAudio" src="background.mp3" controls></audio>
+  </div>
+
+  <script>
+    const vid = document.getElementById('myVideo');
+
+    const bg = document.getElementById('bgAudio');
+
+    // Accessibility: pause video when tab hidden
+    document.addEventListener('visibilitychange', ()=> { if (document.hidden) vid.pause(); });
+  </script>
+</body>
+</html>

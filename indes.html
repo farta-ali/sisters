@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video - Saaxiibadeyda Qaaliga ah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:  #ff6b6b;
+      --glass: rgba(0,0,0,0.45);
+      --glass-strong: rgba(0,0,0,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Inter',system-ui,Segoe UI,Roboto,-apple-system,Arial; margin:0; background:#111; display:flex; align-items:center; justify-content:center; min-height:100vh}
+
+    .wrap{position:relative; width:min(980px,95vw); aspect-ratio:16/9; overflow:hidden; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+    video{width:100%; height:100%; object-fit:cover; display:block}
+
+    /* Centered title overlay */
+    .title-overlay{
+      position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:22px; pointer-events:none;
+    }
+    .title-card{
+      margin-top:18px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); backdrop-filter: blur(6px); color:white; padding:12px 18px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.5); max-width:90%; text-align:center; animation:slideDown 700ms ease both;
+    }
+    .title-card h1{margin:0; font-size:20px; font-weight:800; letter-spacing:0.4px}
+    .title-card p{margin:6px 0 0; font-size:13px; opacity:0.9}
+
+    /* Lower-third with names */
+    .lower-third{
+      position:absolute; left:14px; right:14px; bottom:14px; display:flex; gap:12px; align-items:center; justify-content:space-between; pointer-events:auto;
+    }
+
+    .name-badges{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .badge{background:var(--glass); padding:8px 12px; border-radius:999px; color:white; font-weight:600; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,0.5); transform:translateY(12px); opacity:0; animation:rise 900ms ease forwards;}
+    .badge:nth-child(1){animation-delay:200ms}
+    .badge:nth-child(2){animation-delay:350ms}
+    .badge:nth-child(3){animation-delay:500ms}
+    .badge:nth-child(4){animation-delay:650ms}
+    .badge:nth-child(5){animation-delay:800ms}
+    .badge:nth-child(6){animation-delay:950ms}
+
+    .caption{background:var(--glass-strong); color:#fff; padding:10px 14px; border-radius:10px; font-weight:600; font-size:14px; max-width:60%; box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+
+    /* Controls row (optional custom buttons) */
+    .controls{display:flex; gap:8px; align-items:center}
+    .btn{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); color:white; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700}
+
+    /* small responsive tweaks */
+    @media (max-width:520px){ .caption{font-size:12px; max-width:55%} .title-card h1{font-size:16px} }
+
+    /* Animations */
+    @keyframes slideDown{ from{ transform:translateY(-18px); opacity:0 } to{ transform:none; opacity:1 } }
+    @keyframes rise{ from{ transform:translateY(12px) scale(.98); opacity:0 } to{ transform:none; opacity:1 } }
+
+    /* optional sparkle */
+    .sparkle{ position:absolute; inset:auto auto 110px 28px; width:10px; height:10px; background:var(--accent); border-radius:50%; filter:blur(6px); opacity:0.7; animation:pop 1400ms ease-in-out infinite }
+    @keyframes pop{ 0%{transform:translateY(0) scale(.8)} 50%{transform:translateY(-12px) scale(1.3); opacity:1} 100%{transform:translateY(0) scale(.9); opacity:.6} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Replace sisters.mp4 with the real filename if different -->
+    <video id="myVideo" src="sisters.mp4" controls playsinline></video>
+
+    <div class="title-overlay" aria-hidden="true">
+      <div class="title-card">
+        <h1>Saaxiibadeyda Qaaliga ah</h1>
+        <p>Walalday aan ku walaalownay Jaamacadda Jazeera</p>
+      </div>
+    </div>
+
+    <div class="lower-third">
+      <div class="name-badges" aria-label="Magacyada Saaxiibada">
+        <div class="badge">Deeqo</div>
+        <div class="badge">Caasho</div>
+        <div class="badge">Chaaso</div>
+        <div class="badge">Farxiyo</div>
+        <div class="badge">Fartuun</div>
+        <div class="badge">Qadiijo</div>
+      </div>
+
+      <div style="display:flex; gap:8px; align-items:center">
+        <div class="caption">Walaalday aan ku walaalownay Jaamacadda Jazeera</div>
+        <div class="controls">
+          <button class="btn" id="fsBtn" title="Buuxda">Fullscreen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sparkle" aria-hidden="true"></div>
+
+  </div>
+
+  <script>
+    // Fullscreen toggle for the container
+    const fsBtn = document.getElementById('fsBtn');
+    const wrap = document.querySelector('.wrap');
+    const vid = document.getElementById('myVideo');
+
+    fsBtn.addEventListener('click', async () => {
+      if (!document.fullscreenElement) {
+        try { await wrap.requestFullscreen(); fsBtn.textContent='Exit'; } catch(e){ console.warn(e) }
+      } else {
+        await document.exitFullscreen(); fsBtn.textContent='Fullscreen';
+      }
+    });
+
+    // Small accessibility improvement: pause video when tab hidden
+    document.addEventListener('visibilitychange', ()=> {
+      if (document.hidden) vid.pause();
+    });
+  </script>
+</body>
+</html>
